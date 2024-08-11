@@ -18,19 +18,19 @@
 
 ### Basic
 
-This add-on is support ingress, allowing you to open the configuration page by clicking "Open Web UI" from add-on's page.
+This add-on supports ingress, allowing you to open the configuration page by clicking "Open Web UI" from add-on's page.
 
 If running on a separate Docker instance, you can access the interface on port 8099.
 
 Once you've opened the configuration page, select "Device Configuration" from the top menu. This will take you to the device settings page.
 
-* Click `Fetch Devices By SwitchBotApi` button will list the physical devices and virtual infrared remote devices registered with SwitchBot. For more details, refer to the [API specifications](https://github.com/OpenWonderLabs/SwitchBotAPI#get-device-list).
+* Clicking the `Fetch Devices By SwitchBotApi` button will list the physical devices and virtual infrared remote devices registered with SwitchBot. For more details, refer to the [API specifications](https://github.com/OpenWonderLabs/SwitchBotAPI#get-device-list).
 
-* Click `Save changes` to persist the configuration.
+* Clicking the `Save changes` to persist the configuration.
 
 * When you click 'Restore changes', the configuration values will revert back to their original state before opening the page.
 
-* Deleting on this screen will only make it invisible in add-on. It will not be removed from the SwitchBot app and your account.
+* Deleting a device on this screen will only make it invisible in the add-on. It will not be removed from the SwitchBot app and your account.
 You can restore it by performing 'Fetch Devices By SwitchBotApi' again.
 This functionality is intended to facilitate maintenance when commands or fields are added due to upgrades of the internal configuration file (CSV master).
 
@@ -38,7 +38,7 @@ This functionality is intended to facilitate maintenance when commands or fields
 
 ### Physical Devices
 
-The first table is used for configuring physical devices.
+The first table is for configuring physical devices.
 
 * Enabling the checkbox will make the corresponding device detectable by the MQTT integration.
 
@@ -73,15 +73,15 @@ You can configure default commands based on the RemoteDeviceType, as well as cus
 
 ![04_customize](./images/04_customize.png)
 
-* Example payload for preset commands
-`{"commandType":"command","command": "turnOn","parameter": "default"}`
-`{"commandType":"command","command":"setPosition","parameter":"0,ff,70"}`
+* The example payload for preset commands is as follows:
+  * `{"commandType":"command","command": "turnOn","parameter": "default"}`
+  * `{"commandType":"command","command":"setPosition","parameter":"0,ff,70"}`
 
-* Example payload for custom commands:
-`{"commandType":"customize","command": "MyButtonName","parameter": "default"}`
+* The example payload for custom commands is as follows:
+  * `{"commandType":"customize","command": "MyButtonName","parameter": "default"}`
 
-* Example payload for tag commands
-`{"commandType":"tag","command": "1","parameter": "default"}`
+* The example payload for tag commands is as follows:
+  * `{"commandType":"tag","command": "1","parameter": "default"}`
 
 #### Differences Between Customize and Tags
 
@@ -95,23 +95,23 @@ Try specifying various numerical values to achieve the desired behavior.
 
 ## Starting the Services
 
-This add-on internally operates three services.
+This add-on operates three internal services..
 
 ![04_service_control](./images/04_service_control.png)
 
 |Service|Description|
 |--|--|
-|MqttCoreService|The main functionality involves connecting to the MQTT broker, reading device configurations, building and sending Entity configuration information, and subscribing to command processing.|
+|MqttCoreService|The main functionality connects to the MQTT broker, reads device configurations, builds and sends Entity configuration information, and subscribes to command processing.|
 |PollingService|This service retrieves device information at configured intervals for each device and sends the status to the MQTT broker.|
 |WebhookService|Launch Ngrok and registers the Webhook URL with the SwitchBot service.|
 
 Additionally, it runs as an ASP.NET Core Web application with a Webhook endpoint and hosts the BlazorServer of this configuration app itself.
 
-Once device configuration is complete, start the services.
+After configuring the device, start the services.
 The PollingService cannot be started until the MqttCore service is up and running.
 The Webhook service requires activation when using Webhooks, even if Ngrok is not utilized, as registration through the SwitchBotAPI is necessary.
 
-Once device configuration is complete and you have verified proper functionality, it''s recommended to enable the AutoStartServices in add-on configuration.
+Once you have completed the device configuration and verified its functionality, it''s recommended to enable the AutoStartServices in add-on configuration.
 
 ## Screen image MQTT integration automatic discovery
 
@@ -119,6 +119,6 @@ Once device configuration is complete and you have verified proper functionality
 
 ![06_ha_lovelace](./images/06_ha_lovelace.png)
 
-As evident from the above screen, in the current add-on, commands with parameters are implemented in a way that they are detected as separate devices by the MQTT integration.
+As shown in the above screen, the current add-on implements commands with parameters in a way that they are detected as separate devices by the MQTT integration.
 
 This was done because the intention was to represent parameters as a single command in the default created card.

@@ -2,12 +2,13 @@
 
 ## Diagram of the add-on
 
-![Diagram of the add-on](./images/Architecture.png)
+This diagram illustrates the architecture of the add-on
+![Add-On Diagram](./images/Architecture.png)
 
-* Orange arrows: Indicate operations on the Ingress page.
-* Green arrows: Indicate messages or API calls related to detecting devices and scenes.
-* Light blue arrows: Indicate messages or API calls related to operating devices and scenes.
-* Purple arrows: Indicate the flow of information received via polling or Webhook to the MQTT integration.
+* Orange arrows: Represent operations on the Ingress page.
+* Green arrows: Represent messages or API calls related to device and scene detection.
+* Light blue arrows: Represent messages or API calls related to device and scene operation.
+* Purple arrows: Represent the flow of information received via polling or Webhook to the MQTT integration.
 
 ## MQTT Details
 
@@ -16,7 +17,7 @@
 * Topic:`homeassistant/{type}/{fieldSourceType}_{field}_{deviceId}/config`
   * `{type}`=sensor|binary_sensor
   * `{fieldSourceType}`=status|webhook|both
-* Payload Example `homeassistant/sensor/both_battery_FFF921xxxxxx/config`
+* Payload Example: `homeassistant/sensor/both_battery_FFF921xxxxxx/config`
 
     ```yaml
     {
@@ -40,7 +41,7 @@
     }
     ```
 
-* Payload Example `homeassistant/sensor/both_slidePosition_FFF921xxxxxx/config`
+* Payload Example: `homeassistant/sensor/both_slidePosition_FFF921xxxxxx/config`
 
     ```yaml
     {
@@ -69,7 +70,7 @@
 * Topic:`homeassistant/{control}/{paramName}_{commandIndex}_cmd_{deviceId}/config`
   * `{control}`=button|select|number|text|scene
 
-* Payload Example `homeassistant/button/btn_1_cmd_FFF921xxxxxx/config`
+* Payload Example: `homeassistant/button/btn_1_cmd_FFF921xxxxxx/config`
 
     ```yaml
     {
@@ -92,7 +93,7 @@
     
     ```
 
-* Payload Example `homeassistant/select/mode_1_cmd_FFF921xxxxxx/config`
+* Payload Example: `homeassistant/select/mode_1_cmd_FFF921xxxxxx/config`
 
     ```yaml
     {
@@ -121,7 +122,7 @@
 ### Device Command Topic
 
 * Topic:`switchbot/{deviceId}/cmd`
-* Payload Example `switchbot/FFF921xxxxxx/cmd`
+* Payload Example: `switchbot/FFF921xxxxxx/cmd`
 
     ```yaml
     {
@@ -162,7 +163,7 @@
 ### Scene Command Topic
 
 * Topic:`switchbot/scene/execute`
-* Payload Example `switchbot/scene/execute`
+* Payload Example: `switchbot/scene/execute`
 
     ```text
     Scene GUID
@@ -171,7 +172,7 @@
 ### Manual Polling Topic
 
 * Topic:`switchbot/{deviceId}/status/update`
-* Payload Example `switchbot/FFF921xxxxxx/status/update`
+* Payload Example: `switchbot/FFF921xxxxxx/status/update`
 
     ```text
     update
@@ -181,7 +182,7 @@
 
 * Topic:`switchbot/{deviceId}/status/{fieldSourceType}`
   * `{fieldSourceType}`=status|webhook|both
-* Payload Example `switchbot/FFF921xxxxxx/status/status`
+* Payload Example: `switchbot/FFF921xxxxxx/status/status`
 
     ```yaml
     {
@@ -192,7 +193,7 @@
     }
     ```
 
-* Payload Example `switchbot/FFF921xxxxxx/status/both`
+* Payload Example: `switchbot/FFF921xxxxxx/status/both`
 
     ```yaml
     {
@@ -205,7 +206,7 @@
     }
     ```
 
-* Payload Example `switchbot/FFF921xxxxxx/status/both`
+* Payload Example: `switchbot/FFF921xxxxxx/status/both`
 
     ```yaml
     switchbot/FFF921xxxxxx/status/webhook

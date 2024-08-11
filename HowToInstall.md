@@ -22,12 +22,12 @@
 
         [![Open your Home Assistant instance and show the add add-on repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhsakoh%2Fha-addon)
 
-        * If the above button does not work, please follow the steps below to add the repository.
+        * If the above button does not work, follow the steps below to add the repository.
 
             1. Navigate to add-on store in the Home Assistant UI (Supervisor in the left menu, then Add-on Store on the top tab)
             1. Select the three vertical dots in the upper right-hand corner and select repositories
             1. In the Manage add-on repositories screen enter the URL for `https://github.com/hsakoh/ha-addon` and click add
-            1. After adding the repository scroll to the bottom of the list of addons or use seach to find the addon
+            1. After adding the repository scroll to the bottom of the list of addons or use search to find the addon
 
     * Select add-on and install it.
 
@@ -48,7 +48,7 @@
               Tls: false
             ```
 
-        * If you have introduced the Mosquitto MQTT broker add-on with a changed configuration, or if you are using another broker, please enter the values.
+        * If you have introduced the Mosquitto MQTT broker add-on with a changed configuration, or if you are using another broker, enter the values.
 
             ```yaml
             Mqtt:
@@ -70,7 +70,7 @@
         |Mqtt:Tls|`false`|If TLS connection is required, set to `true`.|
 
     1. SwitchBot API Key & Secret
-        1. Obtain and configure the token and secret according to the [SwitchBotApi documentation](https://github.com/OpenWonderLabs/SwitchBotAPI#open-token-and-secret-key).
+        1. Obtain and configure the token and secret according to the [SwitchBotApi documentation](https://github.com/OpenWonderLabs/SwitchBotAPI?tab=readme-ov-file#getting-started).
 
             ```yaml
             SwitchBot:
@@ -81,8 +81,8 @@
 
         |Setting Key |Default Value |Description|
         |--|--|--|
-        |SwitchBot:ApiKey|-|Obtain and configure the **open token** according to the [SwitchBotApi documentation](https://github.com/OpenWonderLabs/SwitchBotAPI#open-token-and-secret-key).The token is **96 characters long**.|
-        |SwitchBot:ApiSecret|-|Obtain and configure the **secret key** according to the [SwitchBotApi documentation](https://github.com/OpenWonderLabs/SwitchBotAPI#open-token-and-secret-key).The secret is **32 characters long**.|
+        |SwitchBot:ApiKey|-|Obtain and configure the **open token** according to the [SwitchBotApi documentation](https://github.com/OpenWonderLabs/SwitchBotAPI?tab=readme-ov-file#getting-started).The token is **96 characters long**.|
+        |SwitchBot:ApiSecret|-|Obtain and configure the **secret key** according to the [SwitchBotApi documentation](https://github.com/OpenWonderLabs/SwitchBotAPI?tab=readme-ov-file#getting-started).The secret is **32 characters long**.|
 
     1. Webhook
         1. Disable
@@ -129,7 +129,7 @@
             * After rebooting the Home Assistant OS or upgrading add-on version, the service will start automatically.
             * It is recommended to enable this after configuring the device and confirming that it works without any problems.
         * LogLevel
-            * If trouble occurs, please set the log level to Trace, check the log, and create an Issue on Github.
+            * If trouble occurs, set the log level to Trace, check the log, and create an Issue on Github.
         * EnforceDeviceTypes
             * There are rare cases where devices, such as new ones, do not include the device type in their API responses. In such cases, you can specify a device type to be forcibly recognized based on the device ID.
 
@@ -150,7 +150,7 @@
         |EnforceDeviceTypes[]:DeviceId|-|There are rare cases where devices, such as new ones, do not include the device type in their responses. In such cases, you can specify a device type to be forcibly recognized based on the device ID.|
         |EnforceDeviceTypes[]:DeviceType|-|Same as above.|
 
-1. Please start add-on, open the Ingress page, and proceed to the device settings.
+1. Start the add-on, open the Ingress page, and proceed to [the device settings](./HowToUse).
 
 ## Differences in Webhook Reception Methods
 
@@ -172,7 +172,7 @@ To enable webhooks without using Ngrok, configure your environment so that add-o
 
 Add-on itself will listen for requests at `http://<your public ip address>:8098/webhook`.
 
-Please configure the URL in the settings, including the protocol, hostname, and port that are reachable from the internet in your environment, excluding `/webhook`.
+Configure the URL in the settings, including the protocol, hostname, and port that are reachable from the internet in your environment, excluding `/webhook`.
 
 During the startup of the internal service for webhooks, use the SwitchBot API to register this URL for the webhook.
 
@@ -206,7 +206,7 @@ As long as you have an environment where .NET 8's Blazor Web App operates, you c
 
 ### The procedure for building the app yourself and building add-on image
 
-This procedure assumes a Windows environment with .NET 8 SDK installed. While it is possible to build on Linux, please adjust the scripts accordingly
+This procedure assumes a Windows environment with .NET 8 SDK installed. While it is possible to build on Linux, Adjust the scripts accordingly.
 
 1. Execute [./_compile_self/dotnet_publish.ps1](https://github.com/hsakoh/switchbot-mqtt/blob/main/_compile_self/dotnet_publish.ps1) at the root of the repository.
 1. Build the Docker image using the following command.
@@ -228,14 +228,14 @@ This procedure assumes a Windows environment with .NET 8 SDK installed. While it
 
 ### Pre-Compiling and Publishing the .NET App, then Building the Docker Image on HA-OS
 
-This procedure assumes a Windows environment with .NET 8 SDK installed. While it is possible to build on Linux, please adjust the scripts accordingly
+This procedure assumes a Windows environment with .NET 8 SDK installed. While it is possible to build on Linux, Adjust the scripts accordingly.
 
 1. Execute [./_compile_self/dotnet_publish.ps1](https://github.com/hsakoh/switchbot-mqtt/blob/main/_compile_self/dotnet_publish.ps1) at the root of the repository.
 1. Place the contents of the [_compile_self](https://github.com/hsakoh/switchbot-mqtt/tree/main/_compile_self) folder into `HA-OS /addons/switchbot-mqtt`.
-1. Please check for updates on the Home Assistant add-on page and install add-on.
+1. Check for updates on the Home Assistant add-on page and install add-on.
 
 ### Compiling and Publishing the .NET App while Building the Docker Image on HA-OS
 
 1. Place the contents of both the [src](https://github.com/hsakoh/switchbot-mqtt/tree/main/src) folder and [_build_on_haos](https://github.com/hsakoh/switchbot-mqtt/tree/main/_build_on_haos) folder into `HA-OS /addons/switchbot-mqtt`.
 1. If the HA-OS machine is resource-limited, this method might lead to extended downtime while building (installing) processes occur. Not recommended.
-1. Please check for updates on the Home Assistant add-on page and install add-on.
+1. Check for updates on the Home Assistant add-on page and install add-on.
