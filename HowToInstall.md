@@ -148,7 +148,7 @@
         |AutoStartServices|`false`|If various internal services should start automatically when add-on is started, set to true.|
         |LogLevel|`Trace`|Set the log level. Specify one of the following values:<br>Trace, Debug, Information, Warning, Error, Critical, None|
         |EnforceDeviceTypes[]:DeviceId|-|There are rare cases where devices, such as new ones, do not include the device type in their responses. In such cases, you can specify a device type to be forcibly recognized based on the device ID.|
-        |EnforceDeviceTypes[]:DeviceType|-|Same as above.|
+        |EnforceDeviceTypes[]:DeviceType|-|Use the value found in the "ApiDeviceTypeString" column of [this CSV](https://github.com/hsakoh/switchbot-mqtt/blob/main/src/SwitchBotMqttApp/MasterData/DeviceDefinition.csv).|
 
 1. Start the add-on, open the Ingress page, and proceed to [the device settings](./HowToUse).
 
