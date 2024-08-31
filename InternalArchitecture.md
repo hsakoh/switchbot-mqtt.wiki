@@ -21,9 +21,8 @@ This diagram illustrates the architecture of the add-on
 
     ```yaml
     {
-        "value_template": "{{value_json.battery}}",
+        "value_template": "{{ value_json['battery'] if (value_json['battery'] is defined and value_json['battery'] is not none) else states('sensor.both_battery_FFF921xxxxxx') }}",
         "state_topic": "switchbot/FFF921xxxxxx/status/both",
-        "json_attributes_topic": "switchbot/FFF921xxxxxx/attribute",
         "unit_of_measurement": "%",
         "state_class": "measurement",
         "name": "battery",
@@ -45,9 +44,8 @@ This diagram illustrates the architecture of the add-on
 
     ```yaml
     {
-        "value_template": "{{value_json.slidePosition}}",
+        "value_template": "{{ value_json['slidePosition'] if (value_json['slidePosition'] is defined and value_json['slidePosition'] is not none) else states('sensor.both_slidePosition_FFF921xxxxxx') }}",
         "state_topic": "switchbot/FFF921xxxxxx/status/both",
-        "json_attributes_topic": "switchbot/FFF921xxxxxx/attribute",
         "unit_of_measurement": "%",
         "state_class": "measurement",
         "name": "slidePosition",
@@ -171,8 +169,8 @@ This diagram illustrates the architecture of the add-on
 
 ### Manual Polling Topic
 
-* Topic:`switchbot/{deviceId}/status/update`
-* Payload Example: `switchbot/FFF921xxxxxx/status/update`
+* Topic:`switchbot/{deviceId}/polling`
+* Payload Example: `switchbot/FFF921xxxxxx/polling`
 
     ```text
     update
@@ -180,38 +178,35 @@ This diagram illustrates the architecture of the add-on
 
 ### Device Status Notification Topic
 
-* Topic:`switchbot/{deviceId}/status/{fieldSourceType}`
-  * `{fieldSourceType}`=status|webhook|both
-* Payload Example: `switchbot/FFF921xxxxxx/status/status`
-
-    ```yaml
-    {
-        "hubDeviceId": "CA08BDxxxxxx",
-        "moving": false,
-        "version": "V6.5",
-        "timestamp": 1722601911474
-    }
-    ```
-
-* Payload Example: `switchbot/FFF921xxxxxx/status/both`
+* Topic:`switchbot/{deviceId}/status`
+* Payload Example: `switchbot/FFF921xxxxxx/status` Polling
 
     ```yaml
     {
         "deviceId": "FFF921xxxxxx",
         "deviceType": "Curtain",
+        "hubDeviceId": "CA08BDxxxxx",
         "calibrate": true,
         "group": false,
-        "slidePosition": 99,
-        "battery": 99
+        "moving": false,
+        "slidePosition": 100,
+        "version": "V6.5",
+        "battery": 99,
+        "timestamp": 1725069437447
     }
     ```
 
-* Payload Example: `switchbot/FFF921xxxxxx/status/both`
+* Payload Example: `switchbot/FFF921xxxxxx/status` Webhook
 
     ```yaml
-    switchbot/FFF921xxxxxx/status/webhook
     {
-        "timeOfSample": 1722601830303,
-        "timestamp": 1722601831196
+        "deviceType": "Curtain",
+        "deviceId": "FFF921xxxxxx",
+        "calibrate": true,
+        "group": false,
+        "slidePosition": 93,
+        "battery": 99,
+        "timeOfSample": 1725067968102,
+        "timestamp": 1725067969177
     }
     ```
