@@ -192,7 +192,7 @@ This diagram illustrates the architecture of the add-on
         "slidePosition": 100,
         "version": "V6.5",
         "battery": 99,
-        "timestamp": 1725069437447
+        "status_timestamp": 1725069437447
     }
     ```
 
@@ -207,6 +207,6 @@ This diagram illustrates the architecture of the add-on
         "slidePosition": 93,
         "battery": 99,
         "timeOfSample": 1725067968102,
-        "timestamp": 1725067969177
+        "webhook_timestamp": 1725067969177
     }
     ```
