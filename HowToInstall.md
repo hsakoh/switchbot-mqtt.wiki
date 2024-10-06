@@ -170,7 +170,7 @@ During the startup of the internal service for webhooks, Ngrok will be launched 
 
 To enable webhooks without using Ngrok, configure your environment so that add-on's port 8098 can be accessed from the internet.
 
-Add-on itself will listen for requests at `http://<your public ip address>:8098/webhook`.
+Add-on itself will listen for requests at `http://<your home assistant private ip address>:8098/webhook`.
 
 Configure the URL in the settings, including the protocol, hostname, and port that are reachable from the internet in your environment, excluding `/webhook`.
 
