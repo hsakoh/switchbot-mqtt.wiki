@@ -139,6 +139,9 @@
             DeviceType: Robot Vacuum Cleaner S1
             - DeviceId: <Hub Mini2 DeviceId>
             DeviceType: Hub Mini
+        MessageRetain: 
+          Entity: true
+          State: false
         AutoStartServices: true
         LogLevel: Trace
         ```
@@ -147,6 +150,8 @@
         |--|--|--|
         |AutoStartServices|`false`|If various internal services should start automatically when add-on is started, set to true.|
         |LogLevel|`Trace`|Set the log level. Specify one of the following values:<br>Trace, Debug, Information, Warning, Error, Critical, None|
+        |MessageRetain:Entity|`true`|To enable retention for MQTT configuration messages, set to true. <br>For more details, refer to [Using Retained Config Messages](https://www.home-assistant.io/integrations/mqtt/#using-retained-config-messages).  |
+        |MessageRetain:State|`false`|To enable retention for MQTT state messages, set to true. <br>For more details, refer to [Using Retained State Messages](https://www.home-assistant.io/integrations/mqtt/#using-retained-state-messages).  ||
         |EnforceDeviceTypes[]:DeviceId|-|There are rare cases where devices, such as new ones, do not include the device type in their responses. In such cases, you can specify a device type to be forcibly recognized based on the device ID.|
         |EnforceDeviceTypes[]:DeviceType|-|Use the value found in the "ApiDeviceTypeString" column of [this CSV](https://github.com/hsakoh/switchbot-mqtt/blob/main/src/SwitchBotMqttApp/MasterData/DeviceDefinition.csv).|
 
