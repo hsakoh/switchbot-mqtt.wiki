@@ -74,6 +74,7 @@
 
             ```yaml
             SwitchBot:
+              ApiBaseUrl: https://api.switch-bot.com/v1.1/
               ApiKey: >-
                 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
               ApiSecret: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
@@ -81,6 +82,7 @@
 
         |Setting Key |Default Value |Description|
         |--|--|--|
+        |SwitchBot:ApiBaseUrl|`https://api.switch-bot.com/v1.1/`| API Base URL|
         |SwitchBot:ApiKey|-|Obtain and configure the **open token** according to the [SwitchBotApi documentation](https://github.com/OpenWonderLabs/SwitchBotAPI?tab=readme-ov-file#getting-started).The token is **96 characters long**.|
         |SwitchBot:ApiSecret|-|Obtain and configure the **secret key** according to the [SwitchBotApi documentation](https://github.com/OpenWonderLabs/SwitchBotAPI?tab=readme-ov-file#getting-started).The secret is **32 characters long**.|
 
