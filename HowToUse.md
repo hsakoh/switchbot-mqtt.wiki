@@ -96,7 +96,7 @@ Try specifying various numerical values to achieve the desired behavior.
 #### December 2024 Update
 It seems that the undocumented tag command is no longer functioning.
 You can achieve the same result by specifying a number (KeySet number) in the payload of the customize command.
-Please refer to [this issue](https://github.com/hsakoh/switchbot-mqtt/issues/57) as well.
+Please refer to [this issue](https://github.com/hsakoh/switchbot-mqtt/issues/57#issuecomment-2564670179) as well.
 
 ## Starting the Services
 
