@@ -93,6 +93,11 @@ Try specifying various numerical values to achieve the desired behavior.
 
 (Based on a limited range of testing, it seems that the buttons are assigned sequentially from the top left of the screen, with smaller numbers assigned first. Region-specific keys seem to have higher numbers assigned to them, such as specific keys for Japanese TVs.)
 
+#### December 2024 Update
+It seems that the undocumented tag command is no longer functioning.
+You can achieve the same result by specifying a number (KeySet number) in the payload of the customize command.
+Please refer to [this issue](https://github.com/hsakoh/switchbot-mqtt/issues/57) as well.
+
 ## Starting the Services
 
 This add-on operates three internal services..
