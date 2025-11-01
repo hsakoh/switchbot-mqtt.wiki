@@ -32,7 +32,7 @@ Once you've opened the configuration page, select "Device Configuration" from th
 
 * Deleting a device on this screen will only make it invisible in the add-on. It will not be removed from the SwitchBot app and your account.
 You can restore it by performing 'Fetch Devices By SwitchBotApi' again.
-This functionality is intended to facilitate maintenance when commands or fields are added due to upgrades of the internal configuration file (CSV master).
+This functionality is intended to facilitate maintenance when commands or fields are added due to upgrades of the internal definition file.
 
 ![01_deivce_configuration](./images/01_deivce_configuration.png)
 

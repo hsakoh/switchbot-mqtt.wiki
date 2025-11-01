@@ -157,7 +157,7 @@
         |MessageRetain:Entity|`true`|To enable retention for MQTT configuration messages, set to true. <br>For more details, refer to [Using Retained Config Messages](https://www.home-assistant.io/integrations/mqtt/#using-retained-config-messages).  |
         |MessageRetain:State|`false`|To enable retention for MQTT state messages, set to true. <br>For more details, refer to [Using Retained State Messages](https://www.home-assistant.io/integrations/mqtt/#using-retained-state-messages).  ||
         |EnforceDeviceTypes[]:DeviceId|-|There are rare cases where devices, such as new ones, do not include the device type in their responses. In such cases, you can specify a device type to be forcibly recognized based on the device ID.|
-        |EnforceDeviceTypes[]:DeviceType|-|Use the value found in the "ApiDeviceTypeString" column of [this CSV](https://github.com/hsakoh/switchbot-mqtt/blob/main/src/SwitchBotMqttApp/MasterData/DeviceDefinition.csv).|
+        |EnforceDeviceTypes[]:DeviceType|-|Use the value found in the "ApiDeviceTypeString" field of [this JSON files](https://github.com/hsakoh/switchbot-mqtt/blob/main/src/SwitchBotMqttApp/MasterData/PhysicalDevice).|
 
 1. Start the add-on, open the Ingress page, and proceed to [the device settings](./HowToUse).
 
