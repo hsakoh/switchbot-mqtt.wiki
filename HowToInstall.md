@@ -34,7 +34,7 @@
 1. Add-on Configuration
 
     1. MQTT Broker
-        * If you simply introduced the Mosquitto MQTT broker add-on, it will work with the default values.
+        * If you simply introduced the Mosquitto MQTT broker add-on, it works with the default values.
 
             This is because it can receive the information necessary for connection from the Supervisor API of Home Assistant OS.
 
@@ -62,7 +62,7 @@
 
         |Setting Key |Default Value |Description|
         |--|--|--|
-        |Mqtt:AutoConfig|`true`|For users of the default Home Assistant Mosquitto integration, connection details can be detected via the Home Assistant Supervisor API. Therefore, this value can be set to True|
+        |Mqtt:AutoConfig|`true`|For users of the default Home Assistant Mosquitto integration, connection details can be detected via the Home Assistant Supervisor API. Therefore, this value should be set to true|
         |Mqtt:Host|-|MQTT Broker<br>Specify the hostname|
         |Mqtt:Port|`1883`|Specify the port number.|
         |Mqtt:Id|-|If authentication is required, specify the ID|
@@ -121,15 +121,15 @@
 
         |Setting Key |Default Value |Description|
         |--|--|--|
-        |WebhookService:UseWebhook|`true`|If receiving Webhooks, set to true.|
-        |WebhookService:UseNgrok|`true`|If using Ngrok for Webhook reception, set to true.|
+        |WebhookService:UseWebhook|`true`|To receive webhooks, set to true.|
+        |WebhookService:UseNgrok|`true`|To use ngrok for webhook reception, set to true.|
         |WebhookService:NgrokAuthToken|-|If using Ngrok, set up the Ngrok authentication token.|
         |WebhookService:HostUrl|-|This must be configured if Ngrok is not used. See details below.|
 
     1. Others
         * AutoStartServices
             * After rebooting the Home Assistant OS or upgrading add-on version, the service will start automatically.
-            * It is recommended to enable this after configuring the device and confirming that it works without any problems.
+            * We recommend enabling this after configuring the device and confirming that it works without any problems.
         * LogLevel
             * If trouble occurs, set the log level to Trace, check the log, and create an Issue on Github.
         * EnforceDeviceTypes
@@ -154,12 +154,12 @@
         |AutoStartServices|`false`|If various internal services should start automatically when add-on is started, set to true.|
         |DeviceStatePersistence|`false`|When enabled, the last device state is persisted and continuously sent to the state topic.<br>This helps reduce the duration during which MQTT sensors are in an "unknown" state after restarting Home Assistant.<br>Specifically, it reduces the occurrence of warning logs in the MQTT integration in scenarios such as when a webhook is not triggered after a restart. (This also applies when webhooks are received without polling.)<br>The downside is that persisting the state involves writing to the file system each time a state notification is made.|
         |LogLevel|`Trace`|Set the log level. Specify one of the following values:<br>Trace, Debug, Information, Warning, Error, Critical, None|
-        |MessageRetain:Entity|`true`|To enable retention for MQTT configuration messages, set to true. <br>For more details, refer to [Using Retained Config Messages](https://www.home-assistant.io/integrations/mqtt/#using-retained-config-messages).  |
-        |MessageRetain:State|`false`|To enable retention for MQTT state messages, set to true. <br>For more details, refer to [Using Retained State Messages](https://www.home-assistant.io/integrations/mqtt/#using-retained-state-messages).  ||
+        |MessageRetain:Entity|`true`|To enable retention for MQTT configuration messages, set to true. <br>See [Using Retained Config Messages](https://www.home-assistant.io/integrations/mqtt/#using-retained-config-messages) for more details.  |
+        |MessageRetain:State|`false`|To enable retention for MQTT state messages, set to true. <br>See [Using Retained State Messages](https://www.home-assistant.io/integrations/mqtt/#using-retained-state-messages) for more details.  ||
         |EnforceDeviceTypes[]:DeviceId|-|There are rare cases where devices, such as new ones, do not include the device type in their responses. In such cases, you can specify a device type to be forcibly recognized based on the device ID.|
         |EnforceDeviceTypes[]:DeviceType|-|Use the value found in the "ApiDeviceTypeString" field of [this JSON files](https://github.com/hsakoh/switchbot-mqtt/blob/main/src/SwitchBotMqttApp/MasterData/PhysicalDevice).|
 
-1. Start the add-on, open the Ingress page, and proceed to [the device settings](./HowToUse).
+1. Start the add-on, open the Ingress page, and continue to [the device settings](./HowToUse).
 
 ## Differences in Webhook Reception Methods
 
@@ -173,7 +173,7 @@ There is no need to open a port towards the internet.
 
 Before using Ngrok, carefully read its terms of use, sign up, obtain an authentication token, and configure it within add-on.
 
-During the startup of the internal service for webhooks, Ngrok will be launched if configured, and the URL will be registered for the webhook using the [SwitchBot API](https://github.com/OpenWonderLabs/SwitchBotAPI#configure-webhook).
+During the startup of the internal webhook service, ngrok will be launched if configured, and the URL will be registered for the webhook using the [SwitchBot API](https://github.com/OpenWonderLabs/SwitchBotAPI#configure-webhook).
 
 ### Without Ngrok(Home Assistant OS directly receives)
 
@@ -207,7 +207,7 @@ As long as you have an environment where .NET 8's Blazor Web App operates, you c
         * [switchbotmqtt-aarch64](https://hub.docker.com/r/hsakoh/switchbotmqtt-aarch64)
         * [switchbotmqtt-armv7](https://hub.docker.com/r/hsakoh/switchbotmqtt-armv7)
 
-1. Refer to [_docker-compose/docker-compose.yaml](https://github.com/hsakoh/switchbot-mqtt/blob/main/_docker-compose/docker-compose.yaml) for instructions on running the image.Key points are as follows.
+1. See [_docker-compose/docker-compose.yaml](https://github.com/hsakoh/switchbot-mqtt/blob/main/_docker-compose/docker-compose.yaml) for instructions on running the image. Key points:
     * Expose port `8099` for WebUI.
     * Expose port `8098` if you need to receive webhooks.
     * Mount the `/data` volume.

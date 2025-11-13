@@ -8,8 +8,8 @@
     1. Check all the checkboxes for the devices (Enable, Polling, Webhook).
     1. Click `Save Changes`.
 1. Select `Service Management` tab.
-    1. Start `MqttCoreService`, then proceed to the next step.
-    1. Start `PollingService`, then proceed to the next step.
+    1. Start `MqttCoreService`, then continue to the next step.
+    1. Start `PollingService`, then continue to the next step.
     1. Start `WebhookService`
 1. Done.
 
@@ -22,13 +22,13 @@ This add-on supports ingress, allowing you to open the configuration page by cli
 
 If running on a separate Docker instance, you can access the interface on port 8099.
 
-Once you've opened the configuration page, select "Device Configuration" from the top menu. This will take you to the device settings page.
+Once you've opened the configuration page, select "Device Configuration" from the top menu. This takes you to the device settings page.
 
-* Clicking the `Fetch Devices By SwitchBotApi` button will list the physical devices and virtual infrared remote devices registered with SwitchBot. For more details, refer to the [API specifications](https://github.com/OpenWonderLabs/SwitchBotAPI#get-device-list).
+* Clicking the `Fetch Devices By SwitchBotApi` button lists the physical devices and virtual infrared remote devices registered with SwitchBot. See the [API specifications](https://github.com/OpenWonderLabs/SwitchBotAPI#get-device-list) for more details.
 
-* Clicking the `Save changes` to persist the configuration.
+* Click `Save Changes` to persist the configuration.
 
-* When you click 'Restore changes', the configuration values will revert back to their original state before opening the page.
+* When you click 'Restore changes', the configuration values will revert to their original state before opening the page.
 
 * Deleting a device on this screen will only make it invisible in the add-on. It will not be removed from the SwitchBot app and your account.
 You can restore it by performing 'Fetch Devices By SwitchBotApi' again.
@@ -42,13 +42,13 @@ The first table is for configuring physical devices.
 
 * Enabling the checkbox will make the corresponding device detectable by the MQTT integration.
 
-* Enabling the Polling checkbox will result in notifying the device's status at specified intervals (in ISO8601 Duration format).
-  * Since a button for manually retrieving the device status is sent to the MQTT integration, you can utilize it without automatic retrieval.
+* Enabling the Polling checkbox will notify the device's status at specified intervals (in ISO8601 Duration format).
+  * Since a button for manually retrieving the device status is sent to the MQTT integration, you can use it without automatic retrieval.
   * At the bottom of the table, you will find the expected number of API calls based on the current settings. Please consider this as a reference.
-  * Currently, the limit is 10,000 API calls per day. You should aim for a value well below this threshold. Keep in mind that command operations also result in one API call per action, so set the frequency accordingly.
-* Enabling the Webhook checkbox will lead to analyzing the content upon receiving a webhook, and subsequently notifying the device's status.
+  * Currently, the limit is 10,000 API calls per day. Aim for a value well below this threshold. Keep in mind that command operations also result in one API call per action, so set the frequency accordingly.
+* Enabling the Webhook checkbox will analyze the content upon receiving a webhook and subsequently notify the device's status.
 
-* Description field, you can overwrite the name of the device detected on Home Assistant from DeviceName.
+* In the Description field, you can override the device name detected on Home Assistant from DeviceName.
 
 #### Field and Command Detail
 
@@ -56,7 +56,7 @@ The first table is for configuring physical devices.
 
 * Pressing the plus button will enumerate the field items and command items for the device.
 * Enabling the checkbox will make the corresponding field items and command items detectable by the MQTT integration.
-* The Source Type indicates the values obtainable through polling and webhook.
+* The Source Type indicates the values available through polling and webhook.
 
 #### Command test modal
 
@@ -66,27 +66,27 @@ The first table is for configuring physical devices.
 ### Virtual Infrared Remote Devices
 
 There are no field items for virtual infrared remote devices.
-You can configure default commands based on the RemoteDeviceType, as well as customizable commands.
+You can configure default commands based on the RemoteDeviceType, as well as custom commands.
 
-* The default commands are displayed initially, but please note that they might not function as intended based on the custom settings in the SwitchBot app. It''s recommended to verify their functionality on this screen.
-* For reference, refer to the [API specifications](https://github.com/OpenWonderLabs/SwitchBotAPI#send-device-control-commands) related to commands.
+* The default commands are displayed initially, but note that they may not work as intended based on the custom settings in the SwitchBot app. We recommend verifying their functionality on this screen.
+* See the [API specifications](https://github.com/OpenWonderLabs/SwitchBotAPI#send-device-control-commands) for command details.
 
 ![04_customize](./images/04_customize.png)
 
-* The example payload for preset commands is as follows:
+* Example payload for preset commands:
   * `{"commandType":"command","command": "turnOn","parameter": "default"}`
   * `{"commandType":"command","command":"setPosition","parameter":"0,ff,70"}`
 
-* The example payload for custom commands is as follows:
+* Example payload for custom commands:
   * `{"commandType":"customize","command": "MyButtonName","parameter": "default"}`
 
-* The example payload for tag commands is as follows:
+* Example payload for tag commands:
   * `{"commandType":"tag","command": "1","parameter": "default"}`
 
 #### Differences Between Customize and Tags
 
 Tag commands are not documented in the API specifications.
-Buttons that users have added arbitrarily in the SwitchBot app can be executed using `customize` by specifying their names.
+Custom buttons that users have added in the SwitchBot app can be executed using `customize` by specifying their names.
 Default operation buttons when a device is detected in the SwitchBot app or selected from the device list seem to be operable with this `tag` command type.
 KeySet attempts to enumerate appropriate values as presets, but it may not cover all possibilities.
 Try specifying various numerical values to achieve the desired behavior.
@@ -116,7 +116,7 @@ After configuring the device, start the services.
 The PollingService cannot be started until the MqttCore service is up and running.
 The Webhook service requires activation when using Webhooks, even if Ngrok is not utilized, as registration through the SwitchBotAPI is necessary.
 
-Once you have completed the device configuration and verified its functionality, it''s recommended to enable the AutoStartServices in add-on configuration.
+Once you have completed the device configuration and verified its functionality, we recommend enabling the AutoStartServices in add-on configuration.
 
 ## Screen image MQTT integration automatic discovery
 
