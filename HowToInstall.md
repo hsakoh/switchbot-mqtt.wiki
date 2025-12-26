@@ -187,9 +187,9 @@ During the startup of the internal service for webhooks, use the SwitchBot API t
 
 ## Advanced Add-on Installation Method
 
-Add-on is created as a .NET 8 Blazor Web App.
+Add-on is created as a .NET 10 Blazor Web App.
 
-As long as you have an environment where .NET 8's Blazor Web App operates, you can basically run it anywhere.
+As long as you have an environment where .NET 10's Blazor Web App operates, you can basically run it anywhere.
 
 ### Running as an independent Docker container
 
@@ -215,7 +215,7 @@ As long as you have an environment where .NET 8's Blazor Web App operates, you c
 
 ### The procedure for building the app yourself and building add-on image
 
-This procedure assumes a Windows environment with .NET 8 SDK installed. While it is possible to build on Linux, Adjust the scripts accordingly.
+This procedure assumes a Windows environment with .NET 10 SDK installed. While it is possible to build on Linux, Adjust the scripts accordingly.
 
 1. Execute [./_compile_self/dotnet_publish.ps1](https://github.com/hsakoh/switchbot-mqtt/blob/main/_compile_self/dotnet_publish.ps1) at the root of the repository.
 1. Build the Docker image using the following command.
@@ -237,7 +237,7 @@ This procedure assumes a Windows environment with .NET 8 SDK installed. While it
 
 ### Pre-Compiling and Publishing the .NET App, then Building the Docker Image on HA-OS
 
-This procedure assumes a Windows environment with .NET 8 SDK installed. While it is possible to build on Linux, Adjust the scripts accordingly.
+This procedure assumes a Windows environment with .NET 10 SDK installed. While it is possible to build on Linux, Adjust the scripts accordingly.
 
 1. Execute [./_compile_self/dotnet_publish.ps1](https://github.com/hsakoh/switchbot-mqtt/blob/main/_compile_self/dotnet_publish.ps1) at the root of the repository.
 1. Place the contents of the [_compile_self](https://github.com/hsakoh/switchbot-mqtt/tree/main/_compile_self) folder into `HA-OS /addons/switchbot-mqtt`.
