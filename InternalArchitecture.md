@@ -15,7 +15,7 @@ This diagram illustrates the architecture of the add-on
 ### MQTT discovery Topic(for SensorField)
 
 * Topic:`homeassistant/{type}/{fieldSourceType}_{field}_{deviceId}/config`
-  * `{type}`=sensor|binary_sensor
+  * `{type}`=sensor|binary_sensor|image
   * `{fieldSourceType}`=status|webhook|both
 * Payload Example: `homeassistant/sensor/both_battery_FFF921xxxxxx/config`
 
@@ -200,13 +200,93 @@ This diagram illustrates the architecture of the add-on
 
     ```yaml
     {
-        "deviceType": "Curtain",
-        "deviceId": "FFF921xxxxxx",
-        "calibrate": true,
-        "group": false,
-        "slidePosition": 93,
-        "battery": 99,
-        "timeOfSample": 1725067968102,
-        "webhook_timestamp": 1725067969177
+        "deviceType": "Curtain",
+        "deviceId": "FFF921xxxxxx",
+        "calibrate": true,
+        "group": false,
+        "slidePosition": 93,
+        "battery": 99,
+        "timeOfSample": 1725067968102,
+        "webhook_timestamp": 1725067969177
     }
     ```
+
+### Device Image Topic
+
+For camera devices (e.g., Pan/Tilt Cam Plus, Video Doorbell), image fields received via webhook are published as Base64-encoded JPEG to a dedicated image topic instead of the shared state topic.
+The corresponding Home Assistant entity is registered as `image` type via MQTT Discovery.
+
+* Topic:`switchbot/{deviceId}/image/{fieldName}`
+* Payload: Base64-encoded JPEG string (no prefix)
+* Payload Example: `switchbot/AABBCCDDEEFF/image/motionImageUrl`
+
+    ```text
+    /9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA...（Base64 encoded JPEG）
+    ```
+
+#### MQTT Discovery Payload for Image entity
+
+* Topic:`homeassistant/image/{fieldSourceType}_{field}_{deviceId}/config`
+* Payload Example: `homeassistant/image/webhook_motionImageUrl_AABBCCDDEEFF/config`
+
+    ```yaml
+    {
+        "image_topic": "switchbot/AABBCCDDEEFF/image/motionImageUrl",
+        "image_encoding": "b64",
+        "content_type": "image/jpeg",
+        "name": "Motion Image",
+        "unique_id": "webhook_motionImageUrl_AABBCCDDEEFF",
+        "object_id": "webhook_motionImageUrl_AABBCCDDEEFF",
+        "icon": "mdi:image",
+        "device": {
+            "identifiers": [
+                "AABBCCDDEEFF"
+            ],
+            "name": "Video Doorbell",
+            "manufacturer": "SwitchBot",
+            "model": "Video Doorbell"
+        }
+    }
+    ```
+
+### Nested Webhook Payload Handling
+
+Some camera devices send webhook payloads with nested event objects (e.g., `motionEvent`, `ringEvent`) inside the `context` field.
+Fields with a `WebhookParentKey` defined in the device definition are extracted from the corresponding nested object.
+
+* Fields with `IsImage: true` are downloaded from the presigned S3 URL and published as Base64 to the image topic (`switchbot/{deviceId}/image/{fieldName}`). The URL itself is **not** stored in the state topic.
+* Other nested fields (e.g., `detectionType`, `eventTime`) are merged into the shared state topic as normal sensor fields.
+
+Webhook payload example for Video Doorbell (`motionEvent`):
+
+```yaml
+{
+    "eventType": "changeReport",
+    "eventVersion": "1",
+    "context": {
+        "deviceType": "Video Doorbell",
+        "deviceMac": "AABBCCDDEEFF",
+        "motionEvent": {
+            "detectionType": "human",
+            "img": "https://s3.amazonaws.com/...presigned-url...",
+            "eventTime": 1725069437
+        }
+    }
+}
+```
+
+Resulting published state topic (`switchbot/AABBCCDDEEFF/status`):
+
+```yaml
+{
+    "motionDetectionType": "human",
+    "motionEventTime": 1725069437,
+    "webhook_timestamp": 1725069437447
+}
+```
+
+And image topic (`switchbot/AABBCCDDEEFF/image/motionImageUrl`):
+
+```text
+/9j/4AAQSkZJRgABAQAAAQABAAD/...（Base64 encoded JPEG）
+```
