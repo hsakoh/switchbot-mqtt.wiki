@@ -146,12 +146,14 @@
           State: false
         DeviceStatePersistence: false
         AutoStartServices: true
+        ExitOnServiceFailure: false
         LogLevel: Trace
         ```
 
         |Setting Key |Default Value |Description|
         |--|--|--|
         |AutoStartServices|`false`|If various internal services should start automatically when add-on is started, set to true.|
+        |ExitOnServiceFailure|`false`|When enabled, the application exits if any internal service (MQTT, Polling, or Webhook) enters a failed state. This allows the Home Assistant Supervisor's watchdog to automatically restart the add-on and recover from transient failures.|
         |DeviceStatePersistence|`false`|When enabled, the last device state is persisted and continuously sent to the state topic.<br>This helps reduce the duration during which MQTT sensors are in an "unknown" state after restarting Home Assistant.<br>Specifically, it reduces the occurrence of warning logs in the MQTT integration in scenarios such as when a webhook is not triggered after a restart. (This also applies when webhooks are received without polling.)<br>The downside is that persisting the state involves writing to the file system each time a state notification is made.|
         |LogLevel|`Trace`|Set the log level. Specify one of the following values:<br>Trace, Debug, Information, Warning, Error, Critical, None|
         |MessageRetain:Entity|`true`|To enable retention for MQTT configuration messages, set to true. <br>See [Using Retained Config Messages](https://www.home-assistant.io/integrations/mqtt/#using-retained-config-messages) for more details.  |
