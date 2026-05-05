@@ -144,6 +144,9 @@
         MessageRetain: 
           Entity: true
           State: false
+        ImageFetch:
+          MaxRetries: 25
+          RetryIntervalMs: 1000
         DeviceStatePersistence: false
         AutoStartServices: true
         ExitOnServiceFailure: false
@@ -158,6 +161,8 @@
         |LogLevel|`Trace`|Set the log level. Specify one of the following values:<br>Trace, Debug, Information, Warning, Error, Critical, None|
         |MessageRetain:Entity|`true`|To enable retention for MQTT configuration messages, set to true. <br>See [Using Retained Config Messages](https://www.home-assistant.io/integrations/mqtt/#using-retained-config-messages) for more details.  |
         |MessageRetain:State|`false`|To enable retention for MQTT state messages, set to true. <br>See [Using Retained State Messages](https://www.home-assistant.io/integrations/mqtt/#using-retained-state-messages) for more details.  ||
+        |ImageFetch:MaxRetries|`25`|Maximum number of retry attempts when fetching a device image (e.g., camera snapshot) from a presigned URL returns a 404 response.|
+        |ImageFetch:RetryIntervalMs|`1000`|Interval in milliseconds between image fetch retry attempts.|
         |EnforceDeviceTypes[]:DeviceId|-|There are rare cases where devices, such as new ones, do not include the device type in their responses. In such cases, you can specify a device type to be forcibly recognized based on the device ID.|
         |EnforceDeviceTypes[]:DeviceType|-|Use the value found in the "ApiDeviceTypeString" field of [this JSON files](https://github.com/hsakoh/switchbot-mqtt/blob/main/src/SwitchBotMqttApp/MasterData/PhysicalDevice).|
 

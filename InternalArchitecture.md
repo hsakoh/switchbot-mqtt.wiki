@@ -255,6 +255,7 @@ Some camera devices send webhook payloads with nested event objects (e.g., `moti
 Fields with a `WebhookParentKey` defined in the device definition are extracted from the corresponding nested object.
 
 * Fields with `IsImage: true` are downloaded from the presigned S3 URL and published as Base64 to the image topic (`switchbot/{deviceId}/image/{fieldName}`). The URL itself is **not** stored in the state topic.
+* Since presigned URLs may not be immediately available, the download is retried on 404 responses. The retry behavior can be configured via the `ImageFetch` settings (`MaxRetries`, `RetryIntervalMs`).
 * Other nested fields (e.g., `detectionType`, `eventTime`) are merged into the shared state topic as normal sensor fields.
 
 Webhook payload example for Video Doorbell (`motionEvent`):
