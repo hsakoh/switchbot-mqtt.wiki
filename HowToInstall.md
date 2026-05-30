@@ -87,44 +87,59 @@
         |SwitchBot:ApiSecret|-|Obtain and configure the **secret key** according to the [SwitchBotApi documentation](https://github.com/OpenWonderLabs/SwitchBotAPI?tab=readme-ov-file#getting-started).The secret is **32 characters long**.|
 
     1. Webhook
-        1. Disable
+        1. Disabled
 
             ```yaml
             WebhookService:
-              UseWebhook: false
-              UseNgrok: true
-              NgrokAuthToken: <Configuration required only when using Webhook with ngrok>
-              HostUrl: <Configuration required only when using Webhook without ngrok>
+              TunnelMode: Disabled
             ```
 
-        1. Via Ngrok (Recommended)
+        1. Via Ngrok (account required)
             1. [Sign up for an ngrok account.](https://dashboard.ngrok.com/)
             1. Copy your [ngrok authtoken](https://dashboard.ngrok.com/get-started/your-authtoken) from your ngrok dashboard.
 
             ```yaml
             WebhookService:
-              UseWebhook: true
-              UseNgrok: true
+              TunnelMode: Ngrok
               NgrokAuthToken: _________________ngrokauthtoken__________________
-              HostUrl: <Configuration required only when using Webhook without ngrok>
             ```
 
-        1. Without Ngrok(Home Assistant OS directly receives)
+        1. Via TryCloudflare / Quick Tunnel (no account needed)
 
             ```yaml
             WebhookService:
-              UseWebhook: true
-              UseNgrok: false
-              NgrokAuthToken: <Configuration required only when using Webhook with ngrok>
-              HostUrl: http://<your public ip address>:8098
+              TunnelMode: TryCloudflare
+            ```
+
+        1. Via Cloudflare Zero Trust tunnel (fixed URL, account required)
+            1. Create a tunnel in the [Cloudflare Zero Trust dashboard](https://one.dash.cloudflare.com/networks/connectors) and obtain the tunnel token.
+            1. In the dashboard, go to `Networks` > `Connectors` > `Create a tunnel`.
+            1. Select `Cloudflared`.
+            1. Enter any tunnel name you like, then record the `eyJ...` token included in the shown startup command.
+            1. Configure the public hostname by choosing the subdomain and domain you want to use.
+            1. In the service settings, set `Type` to `HTTP` and `URL` to `127.0.0.1:8098`, then complete the setup.
+
+            ```yaml
+            WebhookService:
+              TunnelMode: CloudflareZeroTrust
+              CloudflareTunnelToken: _________________cloudflaretunneltoken__________________
+              HostUrl: https://your-fixed-domain.example.com
+            ```
+
+        1. Direct (Home Assistant OS directly receives)
+
+            ```yaml
+            WebhookService:
+              TunnelMode: HostUrl
+              HostUrl: http://<internet-reachable-hostname-of-homeassistant>:8098
             ```
 
         |Setting Key |Default Value |Description|
         |--|--|--|
-        |WebhookService:UseWebhook|`true`|To receive webhooks, set to true.|
-        |WebhookService:UseNgrok|`true`|To use ngrok for webhook reception, set to true.|
-        |WebhookService:NgrokAuthToken|-|If using Ngrok, set up the Ngrok authentication token.|
-        |WebhookService:HostUrl|-|This must be configured if Ngrok is not used. See details below.|
+        |WebhookService:TunnelMode|`TryCloudflare`|Select webhook reception mode. One of: `Disabled`, `HostUrl`, `Ngrok`, `TryCloudflare`, `CloudflareZeroTrust`.|
+        |WebhookService:NgrokAuthToken|-|Required when TunnelMode is `Ngrok`. Set the Ngrok authentication token.|
+        |WebhookService:HostUrl|-|Required when TunnelMode is `HostUrl`. Also required for `CloudflareZeroTrust` (the fixed public URL configured in the Cloudflare dashboard).|
+        |WebhookService:CloudflareTunnelToken|-|Required when TunnelMode is `CloudflareZeroTrust`. Obtain from the Cloudflare Zero Trust dashboard.|
 
     1. Others
         * AutoStartServices
@@ -170,27 +185,49 @@
 
 ## Differences in Webhook Reception Methods
 
-This add-on supports integration with [Ngrok](https://ngrok.com/) for webhook reception.
+This add-on supports the following five modes for webhook reception, configurable via `WebhookService:TunnelMode`.
 
-### Via Ngrok (Recommended)
+### Disabled
 
-When configured, add-on will internally download and install Ngrok, establish a session with Ngrok via outbound connections, and enable the capability to receive webhooks from SwitchBot by waiting for incoming connections.
+Webhook reception is turned off. Only polling will be used for device state updates.
 
-There is no need to open a port towards the internet.
+### HostUrl
 
-Before using Ngrok, carefully read its terms of use, sign up, obtain an authentication token, and configure it within add-on.
+Configure your environment so that add-on's port 8098 is reachable from the internet. Set `HostUrl` to the publicly accessible base URL (excluding `/webhook`).
 
-During the startup of the internal webhook service, ngrok will be launched if configured, and the URL will be registered for the webhook using the [SwitchBot API](https://github.com/OpenWonderLabs/SwitchBotAPI#configure-webhook).
+Add-on listens at `http://<your home assistant private ip address>:8098/webhook` and registers that URL with SwitchBot Cloud on startup.
 
-### Without Ngrok(Home Assistant OS directly receives)
+### Via Ngrok
 
-To enable webhooks without using Ngrok, configure your environment so that add-on's port 8098 can be accessed from the internet.
+When configured, add-on internally downloads and installs Ngrok, establishes a session via outbound connections, and enables webhook reception without opening an inbound port.
 
-Add-on itself will listen for requests at `http://<your home assistant private ip address>:8098/webhook`.
+Before using Ngrok, read its terms of use, sign up, obtain an authentication token, and configure `NgrokAuthToken`.
 
-Configure the URL in the settings, including the protocol, hostname, and port that are reachable from the internet in your environment, excluding `/webhook`.
+### Via TryCloudflare / Quick Tunnel
 
-During the startup of the internal service for webhooks, use the SwitchBot API to register this URL for the webhook.
+Uses [Cloudflare TryCloudflare (Quick Tunnel)](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/) — no Cloudflare account or pre-configuration is needed. A random temporary `https://xxxxx.trycloudflare.com` URL is issued automatically at each startup.
+
+Before using it, review Cloudflare's [terms, privacy policy, and related legal notice](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/#legal).
+
+No inbound port needs to be opened. The URL changes every time the add-on restarts.
+
+Powered by [CloudflaredKit](https://github.com/hsakoh/CloudflaredKit).
+
+### Via Cloudflare Zero Trust Tunnel
+
+Uses a permanent [Cloudflare Zero Trust tunnel](https://one.dash.cloudflare.com/) with a fixed URL configured in the Cloudflare dashboard.
+
+1. In the Cloudflare Zero Trust dashboard, go to `Networks` > `Connectors` and select `Create a tunnel`.
+2. Select `Cloudflared`.
+3. Enter any tunnel name you like, then copy the `eyJ...` token included in the startup command.
+4. Configure the public hostname by choosing the subdomain and domain you want to use.
+5. In the service settings, set `Type` to `HTTP` and `URL` to `127.0.0.1:8098`, then complete the setup.
+6. Set `CloudflareTunnelToken` to the obtained token.
+7. Set `HostUrl` to the fixed public URL you configured in the Cloudflare dashboard (used to register with SwitchBot Cloud).
+
+No inbound port needs to be opened, and the URL is stable across restarts.
+
+Powered by [CloudflaredKit](https://github.com/hsakoh/CloudflaredKit).
 
 ## Advanced Add-on Installation Method
 
